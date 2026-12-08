@@ -1,21 +1,25 @@
-import { useState } from 'react'
-import { I, Logo } from '../components/ui'
-import gedung from '../assets/gedung.jpg'
+import { useState } from "react";
+import { I, Logo, ThemeToggle } from "../components/ui";
+import gedung from "../assets/gedung.jpg";
 
 const overlay =
-  'linear-gradient(160deg, rgba(3,176,172,.82) 0%, rgba(0,121,140,.9) 55%, rgba(5,176,221,.55) 100%)'
+  "linear-gradient(160deg, rgba(3,176,172,.82) 0%, rgba(0,121,140,.9) 55%, rgba(5,176,221,.55) 100%)";
 
-const STEPS = ['Ajukan ide', 'Pantau penilaian', 'Laporkan hasil']
+const STEPS = ["Ajukan ide", "Pantau penilaian", "Laporkan hasil"];
 
 export function Login({ go, setRole }) {
-  const [r, setR] = useState('peserta')
-  const [show, setShow] = useState(false)
+  const [r, setR] = useState("peserta");
+  const [show, setShow] = useState(false);
 
   return (
     <div className="min-h-full lg:grid lg:grid-cols-[minmax(440px,5fr)_7fr]">
       {/* Banner gambar untuk layar kecil */}
       <div className="lg:hidden relative h-44 overflow-hidden">
-        <img src={gedung} alt="" className="absolute inset-0 w-full h-full object-cover" />
+        <img
+          src={gedung}
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover"
+        />
         <div className="absolute inset-0" style={{ background: overlay }} />
         <p className="absolute bottom-4 left-6 right-6 text-white font-bold text-lg leading-snug">
           Setiap inovasi dimulai dari ide kecil.
@@ -24,28 +28,35 @@ export function Login({ go, setRole }) {
 
       {/* Panel form */}
       <div className="relative overflow-hidden flex flex-col justify-center px-6 sm:px-14 py-10 lg:min-h-screen">
+        <div className="absolute right-4 top-4 z-10">
+          <ThemeToggle />
+        </div>
         <div
           aria-hidden="true"
           className="absolute -top-32 -left-32 w-96 h-96 rounded-full opacity-25 blur-3xl"
-          style={{ background: 'linear-gradient(135deg,#03B0AC,#05B0DD)' }}
+          style={{ background: "linear-gradient(135deg,#03B0AC,#05B0DD)" }}
         />
         <div
           aria-hidden="true"
           className="absolute -bottom-32 -right-24 w-80 h-80 rounded-full opacity-25 blur-3xl"
-          style={{ background: 'linear-gradient(135deg,#DCE020,#03B0AC)' }}
+          style={{ background: "linear-gradient(135deg,#DCE020,#03B0AC)" }}
         />
 
         <div className="relative w-full max-w-md mx-auto">
           <Logo h={44} />
-          <h1 className="text-3xl font-extrabold tracking-tight mt-10">Selamat datang di SINOVAL</h1>
-          <p className="mt mt-2">Sistem Informasi Inovasi Layanan RSJPD Harapan Kita.</p>
+          <h1 className="text-3xl font-extrabold tracking-tight mt-10">
+            Selamat datang di SINOVAL
+          </h1>
+          <p className="mt mt-2">
+            Sistem Informasi Inovasi Layanan RSJPD Harapan Kita.
+          </p>
 
           <form
             className="sf border ln rounded-2xl p-6 mt-8 space-y-4 shadow-xl shadow-teal/10"
             onSubmit={(e) => {
-              e.preventDefault()
-              setRole(r)
-              go('app')
+              e.preventDefault();
+              setRole(r);
+              go("app");
             }}
           >
             <div>
@@ -59,7 +70,7 @@ export function Login({ go, setRole }) {
                 <input
                   id="u"
                   className="inp"
-                  style={{ paddingLeft: '2.6rem' }}
+                  style={{ paddingLeft: "2.6rem" }}
                   placeholder="Nopeg di aplikasi HADIR"
                   autoComplete="username"
                   required
@@ -77,9 +88,9 @@ export function Login({ go, setRole }) {
                 </span>
                 <input
                   id="p"
-                  type={show ? 'text' : 'password'}
+                  type={show ? "text" : "password"}
                   className="inp"
-                  style={{ paddingLeft: '2.6rem', paddingRight: '5.5rem' }}
+                  style={{ paddingLeft: "2.6rem", paddingRight: "5.5rem" }}
                   placeholder="Sandi aplikasi HADIR"
                   autoComplete="current-password"
                   required
@@ -89,23 +100,28 @@ export function Login({ go, setRole }) {
                   onClick={() => setShow(!show)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold lk"
                 >
-                  {show ? 'Sembunyikan' : 'Tampilkan'}
+                  {show ? "Sembunyikan" : "Tampilkan"}
                 </button>
               </div>
             </div>
 
             <fieldset>
-              <legend className="text-sm font-semibold mb-1.5">Masuk sebagai</legend>
+              <legend className="text-sm font-semibold mb-1.5">
+                Masuk sebagai
+              </legend>
               <div className="tn rounded-xl p-1 flex text-sm font-semibold">
-                {['peserta', 'admin'].map((x) => (
+                {["peserta", "admin"].map((x) => (
                   <button
                     type="button"
                     key={x}
                     onClick={() => setR(x)}
                     aria-pressed={r === x}
-                    className={'flex-1 rounded-lg py-2 transition-colors ' + (r === x ? 'sf shadow-sm' : 'mt')}
+                    className={
+                      "flex-1 rounded-lg py-2 transition-colors " +
+                      (r === x ? "sf shadow-sm" : "mt")
+                    }
                   >
-                    {x === 'peserta' ? 'Peserta' : 'Master Admin'}
+                    {x === "peserta" ? "Peserta" : "Master Admin"}
                   </button>
                 ))}
               </div>
@@ -113,23 +129,32 @@ export function Login({ go, setRole }) {
 
             <button
               className="w-full rounded-xl py-3 font-bold text-white shadow-lg shadow-teal/30 hover:brightness-110 transition"
-              style={{ background: 'linear-gradient(90deg,#008C88,#00798C)' }}
+              style={{ background: "linear-gradient(90deg,#008C88,#00798C)" }}
             >
               Masuk
             </button>
           </form>
 
-          <p className="text-sm mt mt-6 text-center">Kendala akses? Hubungi Tim Kerja SIMRS.</p>
+          <p className="text-sm mt mt-6 text-center">
+            Kendala akses? Hubungi Tim Kerja SIMRS.
+          </p>
         </div>
       </div>
 
       {/* Panel gambar untuk layar besar */}
       <div className="hidden lg:block relative overflow-hidden">
-        <img src={gedung} alt="Gedung RSJPD Harapan Kita" className="absolute inset-0 w-full h-full object-cover" />
+        <img
+          src={gedung}
+          alt="Gedung RSJPD Harapan Kita"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
         <div className="absolute inset-0" style={{ background: overlay }} />
         <div
           className="absolute inset-0"
-          style={{ background: 'linear-gradient(to top, rgba(0,60,70,.75), transparent 55%)' }}
+          style={{
+            background:
+              "linear-gradient(to top, rgba(0,60,70,.75), transparent 55%)",
+          }}
         />
         <div className="absolute left-12 right-12 bottom-12 text-white">
           <span className="block w-14 h-1.5 rounded bg-lime mb-6" />
@@ -137,7 +162,8 @@ export function Login({ go, setRole }) {
             Setiap inovasi dimulai dari ide kecil yang dikelola dengan baik.
           </p>
           <p className="mt-4 text-white/85 max-w-md">
-            Dari pengajuan ide hingga evaluasi hasil implementasi, semuanya tercatat dalam satu aplikasi.
+            Dari pengajuan ide hingga evaluasi hasil implementasi, semuanya
+            tercatat dalam satu aplikasi.
           </p>
           <div className="flex flex-wrap gap-3 mt-8">
             {STEPS.map((s) => (
@@ -152,5 +178,5 @@ export function Login({ go, setRole }) {
         </div>
       </div>
     </div>
-  )
+  );
 }

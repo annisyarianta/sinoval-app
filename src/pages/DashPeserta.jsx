@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { STAGES, PROJ } from "../data";
-import { I, Av, Card, Head, Pill, Track } from "../components/ui";
+import { STAGES, ALL } from "../data";
+import { I, Av, Card, Head, Pill, Track, YearTabs } from "../components/ui";
 
 const TABS = [
   ["Semua", null],
@@ -13,9 +13,11 @@ export function DashPeserta({ go }) {
   const [tab, setTab] = useState(null);
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(null);
+  const [yr, setYr] = useState(2026);
+  const base = ALL.filter((p) => p.d.startsWith(String(yr)));
 
-  const count = (s) => PROJ.filter((p) => s === null || p.st === s).length;
-  const rows = PROJ.filter(
+  const count = (s) => base.filter((p) => s === null || p.st === s).length;
+  const rows = base.filter(
     (p) =>
       (tab === null || p.st === tab) &&
       p.n.toLowerCase().includes(q.toLowerCase()),
@@ -25,14 +27,17 @@ export function DashPeserta({ go }) {
     <div>
       <Head
         t="Selamat datang kembali"
-        sub="Pantau usulan inovasi Anda dari satu tempat."
+        sub={"Pantau usulan inovasi Anda, tahun " + yr + "."}
       >
-        <button
-          className="btn flex items-center gap-2"
-          onClick={() => go("daftar")}
-        >
-          <I n="plus" s={16} /> Daftar inovasi
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <YearTabs v={yr} set={setYr} />
+          <button
+            className="btn flex items-center gap-2"
+            onClick={() => go("daftar")}
+          >
+            <I n="plus" s={16} /> Daftar inovasi
+          </button>
+        </div>
       </Head>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
