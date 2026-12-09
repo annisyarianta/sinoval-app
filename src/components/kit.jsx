@@ -106,8 +106,7 @@ export const YearSelect = ({ years, value, onChange }) => {
       >
         <span className="lk">
           <I n="cal" s={18} />
-        </span>
-        <span className="mt font-medium hidden sm:inline">Tahun</span>
+        </span> 
         <b>{value}</b>
         <span className={'mt transition-transform ' + (open ? 'rotate-180' : '')}>
           <I n="chev" s={16} />
