@@ -1,33 +1,87 @@
 import { useState } from 'react'
-import { PROJ } from '../data'
-import { Head, Tbl } from '../components/ui'
+import { byYear, STAGES } from '../data'
+import { Av, Head, Tbl, Track } from '../components/ui'
+import { Empty } from '../components/dash'
+import { Chips, Modal, Search, StagePill } from '../components/kit'
 
-export function Inovasi() {
+export function Inovasi({ year }) {
   const [q, setQ] = useState('')
+  const [cat, setCat] = useState('all')
+  const [m, setM] = useState(null)
+  const all = byYear(year)
+  const rows = all.filter(
+    (p) => (cat === 'all' || p.k === cat) && p.n.toLowerCase().includes(q.toLowerCase()),
+  )
+  const cnt = (k) => all.filter((p) => p.k === k).length
   return (
     <div>
-      <Head t="Data inovasi" sub={PROJ.length + ' usulan terdaftar'}>
-        <input
-          className="inp !w-64"
-          placeholder="Cari judul inovasi"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          aria-label="Cari"
-        />
+      <Head
+        t="Data inovasi"
+        sub={`${all.length} usulan terdaftar pada tahun ${year}. Klik baris untuk melihat detail.`}
+      >
+        <Search value={q} onChange={setQ} placeholder="Cari judul inovasi" className="w-full sm:w-72" />
       </Head>
-      <Tbl head={['Judul', 'Tanggal', 'Kategori', 'Unit kerja', 'Laporan Monev']}>
-        {PROJ.filter((p) => p.n.toLowerCase().includes(q.toLowerCase())).map((p) => (
-          <tr key={p.n}>
-            <td className="font-semibold max-w-xs">{p.n}</td>
-            <td className="mt whitespace-nowrap">{p.d}</td>
-            <td>{p.k}</td>
-            <td className="mt">{p.u}</td>
-            <td>
-              <span className="mt">Belum ada</span>
-            </td>
-          </tr>
-        ))}
-      </Tbl>
+      <div className="mb-4">
+        <Chips
+          value={cat}
+          onChange={setCat}
+          options={[
+            ['all', 'Semua', all.length],
+            ['Pelayanan', 'Pelayanan', cnt('Pelayanan')],
+            ['Non Pelayanan', 'Non pelayanan', cnt('Non Pelayanan')],
+          ]}
+        />
+      </div>
+      {rows.length === 0 ? (
+        <Empty
+          icon="db"
+          title="Tidak ada usulan yang cocok"
+          text="Ubah kata kunci atau filter, atau pilih tahun lain."
+        />
+      ) : (
+        <Tbl head={['Judul', 'Kategori', 'Unit kerja', 'Tahap', 'Tanggal']}>
+          {rows.map((p) => (
+            <tr
+              key={p.n}
+              onClick={() => setM(p)}
+              className="cursor-pointer hover:bg-[var(--tint)] transition-colors"
+            >
+              <td className="font-semibold max-w-xs">{p.n}</td>
+              <td>
+                <span className="pill tn mt">{p.k}</span>
+              </td>
+              <td className="mt">{p.u}</td>
+              <td>
+                <StagePill p={p} />
+              </td>
+              <td className="mt whitespace-nowrap">{p.d}</td>
+            </tr>
+          ))}
+        </Tbl>
+      )}
+      {m && (
+        <Modal title={m.n} sub="Detail usulan" onClose={() => setM(null)}>
+          <div className="mt-6">
+            <Track cur={m.s} />
+          </div>
+          <dl className="grid grid-cols-3 gap-y-2.5 text-sm mt-7">
+            <dt className="mt">Unit kerja</dt>
+            <dd className="col-span-2">{m.u}</dd>
+            <dt className="mt">Kategori</dt>
+            <dd className="col-span-2">{m.k}</dd>
+            <dt className="mt">Tanggal daftar</dt>
+            <dd className="col-span-2">{m.d}</dd>
+            <dt className="mt">Tahap</dt>
+            <dd className="col-span-2">
+              {m.st === 'Reject' ? 'Ditolak pada tahap ' + STAGES[m.s] : STAGES[m.s]}
+            </dd>
+            <dt className="mt">Anggota tim</dt>
+            <dd className="col-span-2">
+              <Av n={m.m} />
+            </dd>
+          </dl>
+        </Modal>
+      )}
     </div>
   )
 }

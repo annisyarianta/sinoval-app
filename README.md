@@ -21,3 +21,11 @@ Build produksi: `npm run build` (hasil di folder `dist`).
 - `tailwind.config.js` : warna merek (teal, cyan, lime) dan font
 
 Catatan: login masih demo (pilih peran Peserta/Master Admin) dan data berupa contoh. Hubungkan ke API Anda di `src/data.js` dan fungsi di tiap halaman.
+
+## Peran pengguna (demo)
+- **Peserta** dan **Reviewer**: dipilih di halaman login (hanya untuk demo).
+- **Master Admin**: tidak bisa dipilih. Masuk dengan kata sandi khusus yang diatur di `src/auth.js` (`ADMIN_PASSWORD`).
+- Reviewer: Dashboard, Review, Assessment, Jadwal, Pemenang, Monev.
+- Master Admin: semua menu, termasuk Data inovasi dan Pengguna.
+
+Penting: kata sandi di `src/auth.js` hanya untuk demo. Untuk produksi, peran harus ditentukan oleh server.
