@@ -1,0 +1,26 @@
+ID;Unit;Sandi
+UNIT001;"Departemen Kardiovaskular Medik";Hk-199484ffda
+UNIT002;"Departemen Bedah Kardiovaskular";Hk-25ed4be439
+UNIT003;"Departemen Penunjang";Hk-ae52525009
+UNIT004;"Instalasi Bedah";Hk-b323d0c716
+UNIT005;"Instalasi Rawat Jalan";Hk-2fd33388d6
+UNIT006;"Instalasi Diagnostik Invasif, Intervensi Non Bedah, dan Non Invasif";Hk-22ef05d112
+UNIT007;"Instalasi Rawat Inap";Hk-338aaa027d
+UNIT008;"Instalasi Prevensi, Rehabilitasi, dan Paliatif Kardiovaskular";Hk-53557b6096
+UNIT009;"Instalasi Perawatan Intensif dan Kegawatdaruratan";Hk-3c7f6d6dd7
+UNIT010;"Instalasi Patologi Klinik dan Bank Darah";Hk-2e25d03ad2
+UNIT011;"Instalasi Radiologi dan Kardiologi Nuklir";Hk-d255c9f5dc
+UNIT012;"Instalasi Farmasi";Hk-5ad5e8bcf6
+UNIT013;"Instalasi Gizi";Hk-68d2d09665
+UNIT014;"Instalasi Pendidikan dan Pelatihan";Hk-a9da8bbbea
+UNIT015;"Unit Fungsional Pendidikan";Hk-c4d369dc27
+UNIT016;"Clinical Research Unit (CRU)";Hk-a492452606
+UNIT017;"Instalasi Pemasaran dan Kerjasama Pelayanan";Hk-7d2b9e8667
+UNIT018;"Instalasi Kerjasama Global dan Jejaring";Hk-43a54672c6
+UNIT019;"Instalasi Verifikasi dan Penjaminan Pasien";Hk-f12736f3d5
+UNIT020;"Instalasi Kesehatan Lingkungan dan K3RS";Hk-aecea32d8b
+UNIT021;"Instalasi Sterilisasi Sentral, Laundry dan Pemulasaraan Jenazah";Hk-f1d17adafc
+UNIT022;"Instalasi Pemeliharaan Sarana Rumah Sakit";Hk-95141710ba
+UNIT023;"Instalasi SIMRS";Hk-3660a09275
+UNIT024;"Instalasi Logistik";Hk-e70d0b921d
+UNIT025;"Instalasi Rekam Medik";Hk-190f75e803

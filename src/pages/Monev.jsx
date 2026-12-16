@@ -2,11 +2,12 @@ import { useState } from 'react'
 import { byYear } from '../data'
 import { I, Card, Head } from '../components/ui'
 import { Empty } from '../components/dash'
+import { isMine } from '../store'
 
 const D = ['Laporan Monev', 'Manajemen risiko', 'Logbook', 'Dokumen lainnya']
 
-export function Monev({ admin, year, toast }) {
-  const rows = byYear(year).filter((p) => p.s === 4)
+export function Monev({ admin, year, toast, me }) {
+  const rows = byYear(year).filter((p) => p.s === 4 && (!me || isMine(p, me)))
   const [done, setDone] = useState(() =>
     Object.fromEntries(rows.flatMap((p, i) => D.map((d, j) => [p.n + '|' + d, (i + j) % 2 === 0]))),
   )

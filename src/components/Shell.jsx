@@ -16,7 +16,9 @@ import { Users } from '../pages/Users'
 import { Review } from '../pages/Review'
 import { Assess } from '../pages/Assess'
 
-export function Shell({ role, go }) {
+export function Shell({ role, user, go }) {
+  const me = role === 'peserta' ? user?.nopeg : null
+  const prof = user && role === 'peserta' ? { name: user.nama, id: user.nopeg, initial: user.nama[0].toUpperCase() } : PROFILE[role]
   const [pg, setPg] = useState('dash')
   const [nb, setNb] = useState(false)
   const [bell, setBell] = useState(false)
@@ -35,13 +37,13 @@ export function Shell({ role, go }) {
       ) : role === 'reviewer' ? (
         <DashReviewer go={setPg} year={year} />
       ) : (
-        <DashPeserta go={setPg} year={year} />
+        <DashPeserta go={setPg} year={year} user={user} />
       ),
-    daftar: <Daftar go={setPg} toast={toast} />,
-    progress: <Progress year={year} />,
+    daftar: <Daftar go={setPg} toast={toast} user={user} />,
+    progress: <Progress year={year} me={me} />,
     jadwal: <Jadwal year={year} />,
     pemenang: <Pemenang year={year} />,
-    monev: <Monev admin={role !== 'peserta'} year={year} toast={toast} />,
+    monev: <Monev admin={role !== 'peserta'} year={year} toast={toast} me={me} />,
     inovasi: <Inovasi year={year} />,
     users: <Users />,
     review: <Review toast={toast} year={year} />,
@@ -115,7 +117,7 @@ export function Shell({ role, go }) {
               }}
               aria-label="Menu akun"
             >
-              {PROFILE[role].initial}
+              {prof.initial}
             </button>
             {bell && (
               <Card c="absolute right-0 top-12 w-80 p-2 shadow-xl pop z-50">
@@ -129,9 +131,9 @@ export function Shell({ role, go }) {
             {pf && (
               <Card c="absolute right-0 top-12 w-52 p-2 shadow-xl pop z-50">
                 <p className="px-3 py-2 text-sm">
-                  <b>{PROFILE[role].name}</b>
+                  <b>{prof.name}</b>
                   <br />
-                  <span className="mt">{PROFILE[role].id}</span>
+                  <span className="mt">{prof.id}</span>
                 </p>
                 <button className="nav" onClick={() => go('login')}>
                   Keluar

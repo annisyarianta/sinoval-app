@@ -1,9 +1,10 @@
 import { STAGES, byYear, pc, EVENTS, CURRENT_YEAR } from '../data'
+import { isMine, teamLine } from '../store'
 import { I, Av, Card } from '../components/ui'
 import { Hero, Stat, Empty } from '../components/dash'
 
-export function DashPeserta({ go, year }) {
-  const mine = byYear(year)
+export function DashPeserta({ go, year, user }) {
+  const mine = byYear(year).filter((p) => isMine(p, user?.nopeg))
   const proc = mine.filter((p) => p.st !== 'Reject' && p.s < 4).length
   const impl = mine.filter((p) => p.s === 4).length
   const rej = mine.filter((p) => p.st === 'Reject').length
@@ -11,7 +12,7 @@ export function DashPeserta({ go, year }) {
 
   return (
     <div>
-      <Hero title="Selamat datang kembali" sub={`Inovasi Anda pada tahun ${year}`}>
+      <Hero title={user ? `Halo, ${user.nama.split(' ')[0]}` : 'Selamat datang kembali'} sub={`Inovasi Anda pada tahun ${year}`}>
         {year === CURRENT_YEAR && (
           <button
             className="flex items-center gap-2 rounded-xl px-5 py-2.5 font-bold text-[#0A3D47] bg-lime hover:brightness-95 transition"
@@ -53,6 +54,7 @@ export function DashPeserta({ go, year }) {
                       <p className="mt text-xs mt-1">
                         {p.u} · daftar {p.d}
                       </p>
+                      {p.owner && <p className="mt text-xs mt-0.5">{teamLine(p)}</p>}
                     </div>
                     <span
                       className={

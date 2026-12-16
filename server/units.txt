@@ -1,0 +1,25 @@
+Departemen Kardiovaskular Medik
+Departemen Bedah Kardiovaskular
+Departemen Penunjang
+Instalasi Bedah
+Instalasi Rawat Jalan
+Instalasi Diagnostik Invasif, Intervensi Non Bedah, dan Non Invasif
+Instalasi Rawat Inap
+Instalasi Prevensi, Rehabilitasi, dan Paliatif Kardiovaskular
+Instalasi Perawatan Intensif dan Kegawatdaruratan
+Instalasi Patologi Klinik dan Bank Darah
+Instalasi Radiologi dan Kardiologi Nuklir
+Instalasi Farmasi
+Instalasi Gizi
+Instalasi Pendidikan dan Pelatihan
+Unit Fungsional Pendidikan
+Clinical Research Unit (CRU)
+Instalasi Pemasaran dan Kerjasama Pelayanan
+Instalasi Kerjasama Global dan Jejaring
+Instalasi Verifikasi dan Penjaminan Pasien
+Instalasi Kesehatan Lingkungan dan K3RS
+Instalasi Sterilisasi Sentral, Laundry dan Pemulasaraan Jenazah
+Instalasi Pemeliharaan Sarana Rumah Sakit
+Instalasi SIMRS
+Instalasi Logistik
+Instalasi Rekam Medik

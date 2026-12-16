@@ -2,16 +2,20 @@ import { useState } from 'react'
 import { I, Logo, ThemeToggle } from '../components/ui'
 import gedung from '../assets/gedung.jpg'
 import { resolveRole } from '../auth'
+import { login } from '../store'
 
 const overlay =
   'linear-gradient(160deg, rgba(3,176,172,.82) 0%, rgba(0,121,140,.9) 55%, rgba(5,176,221,.55) 100%)'
 
 const STEPS = ['Ajukan ide', 'Pantau penilaian', 'Laporkan hasil']
 
-export function Login({ go, setRole }) {
+export function Login({ go, setRole, setUser }) {
   const [r, setR] = useState('peserta')
   const [show, setShow] = useState(false)
   const [pw, setPw] = useState('')
+  const [nopeg, setNopeg] = useState('')
+  const [err, setErr] = useState('')
+  const [busy, setBusy] = useState(false)
 
   return (
     <div className="min-h-full lg:grid lg:grid-cols-[minmax(440px,5fr)_7fr]">
@@ -39,16 +43,33 @@ export function Login({ go, setRole }) {
 
         <ThemeToggle className="absolute top-4 right-4 z-10" />
         <div className="relative w-full max-w-md mx-auto">
+          <button type="button" className="lk text-sm font-semibold block mb-6" onClick={() => go('landing')}>
+            Kembali ke beranda
+          </button>
           <Logo h={44} />
           <h1 className="text-3xl font-extrabold tracking-tight mt-10">Selamat datang di SINOVAL</h1>
           <p className="mt mt-2">Sistem Informasi Inovasi Layanan RSJPD Harapan Kita.</p>
 
           <form
             className="sf border ln rounded-2xl p-6 mt-8 space-y-4 shadow-xl shadow-teal/10"
-            onSubmit={(e) => {
+            onSubmit={async (e) => {
               e.preventDefault()
-              setRole(resolveRole(r, pw))
-              go('app')
+              setErr('')
+              const role = resolveRole(r, pw)
+              if (role !== 'peserta') {
+                setUser(null)
+                setRole(role)
+                return go('app')
+              }
+              setBusy(true)
+              try {
+                setUser(await login(nopeg.trim(), pw))
+                setRole('peserta')
+                go('app')
+              } catch (x) {
+                setErr(x.message)
+                setBusy(false)
+              }
             }}
           >
             <div>
@@ -63,7 +84,9 @@ export function Login({ go, setRole }) {
                   id="u"
                   className="inp"
                   style={{ paddingLeft: '2.6rem' }}
-                  placeholder="Nopeg di aplikasi HADIR"
+                  placeholder="Nomor pegawai"
+                  value={nopeg}
+                  onChange={(e) => setNopeg(e.target.value)}
                   autoComplete="username"
                   required
                 />
@@ -83,7 +106,7 @@ export function Login({ go, setRole }) {
                   type={show ? 'text' : 'password'}
                   className="inp"
                   style={{ paddingLeft: '2.6rem', paddingRight: '5.5rem' }}
-                  placeholder="Sandi aplikasi HADIR"
+                  placeholder="Kata sandi"
                   autoComplete="current-password"
                   value={pw}
                   onChange={(e) => setPw(e.target.value)}
@@ -118,18 +141,30 @@ export function Login({ go, setRole }) {
               </div>
             </fieldset>
 
+            {err && (
+              <p role="alert" className="text-sm font-semibold text-red-700 dark:text-red-300">
+                {err}
+              </p>
+            )}
             <button
-              className="w-full rounded-xl py-3 font-bold text-white shadow-lg shadow-teal/30 hover:brightness-110 transition"
+              disabled={busy}
+              className="w-full rounded-xl py-3 font-bold text-white shadow-lg shadow-teal/30 hover:brightness-110 transition disabled:opacity-60"
               style={{ background: 'linear-gradient(90deg,#008C88,#00798C)' }}
             >
               Masuk
             </button>
           </form>
 
-          <p className="text-sm mt mt-6 text-center">
+          <p className="text-sm mt-6 text-center">
+            Belum punya akun?{' '}
+            <button type="button" className="lk font-semibold" onClick={() => go('register')}>
+              Daftar akun peserta
+            </button>
+          </p>
+          <p className="text-sm mt mt-3 text-center">
             Master Admin masuk dengan kata sandi khusus.
             <br />
-            Kendala akses? Hubungi Tim Kerja SIMRS.
+            Kendala akses? Hubungi Tim Inovasi & Pengembangan Usaha atau Instalasi SIRS.
           </p>
         </div>
       </div>
