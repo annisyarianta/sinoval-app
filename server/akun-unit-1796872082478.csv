@@ -1,0 +1,26 @@
+ID;Unit;PIN
+UNIT001;"Departemen Kardiovaskular Medik";550352
+UNIT002;"Departemen Bedah Kardiovaskular";407548
+UNIT003;"Departemen Penunjang";647509
+UNIT004;"Instalasi Bedah";769229
+UNIT005;"Instalasi Rawat Jalan";543917
+UNIT006;"Instalasi Diagnostik Invasif, Intervensi Non Bedah, dan Non Invasif";204052
+UNIT007;"Instalasi Rawat Inap";238055
+UNIT008;"Instalasi Prevensi, Rehabilitasi, dan Paliatif Kardiovaskular";648566
+UNIT009;"Instalasi Perawatan Intensif dan Kegawatdaruratan";548428
+UNIT010;"Instalasi Patologi Klinik dan Bank Darah";389022
+UNIT011;"Instalasi Radiologi dan Kardiologi Nuklir";346583
+UNIT012;"Instalasi Farmasi";918695
+UNIT013;"Instalasi Gizi";881261
+UNIT014;"Instalasi Pendidikan dan Pelatihan";958782
+UNIT015;"Unit Fungsional Pendidikan";801766
+UNIT016;"Clinical Research Unit (CRU)";187177
+UNIT017;"Instalasi Pemasaran dan Kerjasama Pelayanan";468316
+UNIT018;"Instalasi Kerjasama Global dan Jejaring";931300
+UNIT019;"Instalasi Verifikasi dan Penjaminan Pasien";856026
+UNIT020;"Instalasi Kesehatan Lingkungan dan K3RS";219717
+UNIT021;"Instalasi Sterilisasi Sentral, Laundry dan Pemulasaraan Jenazah";756871
+UNIT022;"Instalasi Pemeliharaan Sarana Rumah Sakit";855439
+UNIT023;"Instalasi SIMRS";975013
+UNIT024;"Instalasi Logistik";247758
+UNIT025;"Instalasi Rekam Medik";326417

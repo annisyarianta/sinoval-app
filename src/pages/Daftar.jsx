@@ -1,13 +1,12 @@
 import { useState } from 'react'
 import { I, Card, Head } from '../components/ui'
+import { CURRENT_YEAR } from '../data'
+import { DIR, isUnitOf } from '../org'
+import { UnitFields } from '../components/UnitFields'
+import { addSubmission, listUsers } from '../store'
 
-const DIR = [
-  'Perencanaan dan Pengembangan Strategi Layanan',
-  'Medik dan Keperawatan',
-  'SDM, Pendidikan dan Penelitian',
-  'Keuangan dan Barang Milik Negara',
-]
 const MAX_WORDS = 300
+const MAX_TITLE = 15
 const MAX_MB = 5
 
 const Field = ({ label, id, children }) => (
@@ -19,14 +18,17 @@ const Field = ({ label, id, children }) => (
   </div>
 )
 
-export function Daftar({ go, toast }) {
+export function Daftar({ go, toast, user }) {
+  const people = listUsers().filter((u) => u.nopeg !== user.nopeg)
   const [st, setSt] = useState(1)
-  const [f, setF] = useState({ judul: '', dir: DIR[0], unit: '', pic: '', hp: '', kat: 'Pelayanan', sum: '' })
-  const [mem, setMem] = useState(['', ''])
+  const [f, setF] = useState({ judul: '', dir: user.dir || DIR[0], unit: isUnitOf(user.dir, user.unit) ? user.unit : '', pic: user.nama, hp: user.hp, kat: 'Pelayanan', sum: '' })
+  const [mem, setMem] = useState([''])
   const [file, setFile] = useState(null)
   const [err, setErr] = useState('')
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
   const words = f.sum.trim() ? f.sum.trim().split(/\s+/).length : 0
+
+  const titleWords = f.judul.trim() ? f.judul.trim().split(/\s+/).length : 0
 
   const onFile = (fl) => {
     if (!fl) return
@@ -39,6 +41,28 @@ export function Daftar({ go, toast }) {
   const submit = () => {
     if (!file) return setErr('Unggah dokumen usulan (PDF) terlebih dahulu.')
     if (words > MAX_WORDS) return setErr(`Ringkasan maksimal ${MAX_WORDS} kata.`)
+    const members = mem.filter(Boolean)
+    try {
+      addSubmission({
+        y: CURRENT_YEAR,
+        d: new Date().toISOString().slice(0, 10),
+        n: f.judul.trim(),
+        k: f.kat === 'Non pelayanan' ? 'Non Pelayanan' : f.kat,
+        u: f.unit.trim(),
+        s: 0,
+        st: 'Pending',
+        m: 1 + members.length,
+        owner: user.nopeg,
+        members,
+        dir: f.dir,
+        pic: f.pic,
+        hp: f.hp,
+        ringkasan: f.sum,
+        dokumen: { nama: file.name, ukuran: file.size },
+      })
+    } catch (x) {
+      return setErr(x.message)
+    }
     toast('Usulan terkirim')
     go('progress')
   }
@@ -83,7 +107,7 @@ export function Daftar({ go, toast }) {
             className="grid sm:grid-cols-2 gap-5"
             onSubmit={(e) => {
               e.preventDefault()
-              setSt(2)
+              if (titleWords <= MAX_TITLE) setSt(2)
             }}
           >
             <div className="sm:col-span-2">
@@ -97,17 +121,18 @@ export function Daftar({ go, toast }) {
                   placeholder="Tulis judul yang singkat dan jelas"
                 />
               </Field>
+              <p
+                role="status"
+                className={
+                  'text-xs mt-1.5 text-right ' +
+                  (titleWords > MAX_TITLE ? 'text-red-700 dark:text-red-300 font-semibold' : 'mt')
+                }
+              >
+                {titleWords}/{MAX_TITLE} kata
+                {titleWords > MAX_TITLE && ', persingkat judul untuk melanjutkan'}
+              </p>
             </div>
-            <Field label="Direktorat" id="dir">
-              <select id="dir" className="inp" value={f.dir} onChange={set('dir')}>
-                {DIR.map((d) => (
-                  <option key={d}>{d}</option>
-                ))}
-              </select>
-            </Field>
-            <Field label="Unit kerja" id="unit">
-              <input id="unit" className="inp" required value={f.unit} onChange={set('unit')} />
-            </Field>
+            <UnitFields dir={f.dir} unit={f.unit} onChange={(v) => setF({ ...f, ...v })} />
             <Field label="PIC" id="pic">
               <input id="pic" className="inp" required value={f.pic} onChange={set('pic')} />
             </Field>
@@ -136,31 +161,50 @@ export function Daftar({ go, toast }) {
             </div>
             <div>
               <p className="text-sm font-semibold mb-1.5">Anggota tim</p>
-              <div className="space-y-2">
-                {mem.map((m, i) => (
-                  <div key={i} className="flex gap-2">
-                    <input
-                      className="inp"
-                      placeholder={'Anggota ' + (i + 1)}
-                      aria-label={'Anggota ' + (i + 1)}
-                      value={m}
-                      onChange={(e) => setMem(mem.map((x, j) => (j === i ? e.target.value : x)))}
-                    />
-                    {mem.length > 1 && (
-                      <button
-                        className="btn2 !p-2 shrink-0"
-                        aria-label={'Hapus anggota ' + (i + 1)}
-                        onClick={() => setMem(mem.filter((_, j) => j !== i))}
-                      >
-                        <I n="x" s={16} />
-                      </button>
-                    )}
+              {people.length === 0 ? (
+                <p className="text-sm mt tn rounded-xl p-3">
+                  Belum ada pegawai lain yang membuat akun. Minta rekan satu tim membuat akun SINOVAL terlebih dahulu.
+                </p>
+              ) : (
+                <>
+                  <div className="space-y-2">
+                    {mem.map((m, i) => (
+                      <div key={i} className="flex gap-2">
+                        <select
+                          className="inp"
+                          aria-label={'Anggota ' + (i + 1)}
+                          value={m}
+                          onChange={(e) => setMem(mem.map((x, j) => (j === i ? e.target.value : x)))}
+                        >
+                          <option value="">Pilih anggota {i + 1}</option>
+                          {people
+                            .filter((u) => u.nopeg === m || !mem.includes(u.nopeg))
+                            .map((u) => (
+                              <option key={u.nopeg} value={u.nopeg}>
+                                {u.nama} · {u.nopeg} · {u.unit}
+                              </option>
+                            ))}
+                        </select>
+                        {mem.length > 1 && (
+                          <button
+                            type="button"
+                            className="btn2 !p-2 shrink-0"
+                            aria-label={'Hapus anggota ' + (i + 1)}
+                            onClick={() => setMem(mem.filter((_, j) => j !== i))}
+                          >
+                            <I n="x" s={16} />
+                          </button>
+                        )}
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-              <button className="lk text-sm font-semibold mt-2" onClick={() => setMem([...mem, ''])}>
-                + Tambah anggota
-              </button>
+                  {mem.length < people.length && (
+                    <button type="button" className="lk text-sm font-semibold mt-2" onClick={() => setMem([...mem, ''])}>
+                      + Tambah anggota
+                    </button>
+                  )}
+                </>
+              )}
             </div>
             <div>
               <Field label="Ringkasan usulan" id="sum">

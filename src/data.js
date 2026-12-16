@@ -1,3 +1,5 @@
+import { getSubmissions } from './store'
+
 export const IC = {
   home: 'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',
   list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
@@ -146,7 +148,7 @@ export const PROJ = [
   mk(2024, '10-01', 'Formulir persetujuan tindakan elektronik', 'Pelayanan', 'Komite Medik', 3, 'Accept'),
 ]
 
-export const byYear = (y) => PROJ.filter((p) => p.y === y)
+export const byYear = (y) => [...PROJ, ...getSubmissions()].filter((p) => p.y === y)
 
 export const WINNERS = {
   2024: [
@@ -269,3 +271,71 @@ export const NAV = {
     ['monev', 'Monev', 'clip'],
   ],
 }
+
+// Konten landing page
+export const FLOW = [
+  ['Pengajuan', 'Pengusul mengisi data usulan dan tim, menulis ringkasan, lalu mengunggah dokumen PDF.'],
+  ['Review', 'Usulan diperiksa kelengkapannya, lalu diteruskan, diminta revisi, atau ditolak.'],
+  ['Penilaian', 'Usulan yang diteruskan dipresentasikan dan dinilai.'],
+  ['Pengumuman', 'Pemenang diumumkan dan dapat dilihat di menu Pemenang.'],
+  ['Implementasi', 'Inovasi diterapkan dan perkembangannya dilaporkan melalui Monev.'],
+]
+
+// Isi tautan panduan di sini (contoh: 'https://...')
+export const PANDUAN_URL = ''
+
+export const FAQ = [
+  [
+    'Informasi mengenai pekan inovasi 2025 bisa dilihat dimana?',
+    'Peserta dapat mengakses link berikut untuk mengakses panduan dan tata cara pendaftaran',
+    true,
+  ],
+  [
+    'Jenis kriteria inovasi yang dapat di usulkan?',
+    `1. Inovasi berbasis pembaharuan teknologi/ alat untuk menunjang pelayanan kardiovaskular.
+2. Inovasi yang dapat mendukung pencapaian peningkatan mutu layanan kesehatan di RSJPDHK.
+3. Inovasi untuk memperbaiki sistem dan manajemen pelayanan kardiovaskular, yang meliputi:
+a. Inovasi produk adalah jenis inovasi untuk penciptaan/ modifikasi barang/ jasa untuk meningkatkan kualitas, citra, fungsi dari barang/ jasa.
+b. Inovasi konsep adalah jenis inovasi untuk perubahan cara pandang atas masalah yang ada sehingga memunculkan solusi atas masalah. Inovasi ini dapat dilakukan dengan mempermudah dan mempersingkat sebuah pemecahan masalah.
+c. Inovasi metode adalah jenis inovasi dalam sebuah penerapan strategi, cara, dan teknik baru untuk mencapai hasil yang lebih baik dari strategi, cara, dan teknik lama.
+d. Inovasi proses adalah jenis inovasi untuk meningkatkan kualitas proses kerja baik internal maupun eksternal agar lebih sederhana dan lebih efisien seperti Standar Operasional Prosedur (SOP), tata laksana, sistem, dan prosedur.
+e. Inovasi sistem hubungan adalah jenis inovasi untuk bentuk dan mekanisme baru dalam berhubungan dengan pihak lain demi tercapainya tujuan bersama.
+f. Inovasi teknologi adalah jenis inovasi untuk penciptaan atau penggunaan dari teknologi baru yang lebih efektif dan mampu memecahkan masalah.
+g. Inovasi SDM adalah jenis inovasi untuk perubahan kebijakan untuk meningkatkan kualitas tata nilai dan kapasitas dari sumber daya manusia (SDM).
+h. Inovasi struktur organisasi adalah jenis inovasi untuk pengadopsian model organisasi baru yang menggantikan model lama yang tidak sesuai perkembangan organisasi.`,
+  ],
+  ['Siapa yang boleh mendaftar inovasi?', 'Pengusul inovasi layanan merupakan pegawai RSJPD Harapan Kita.'],
+  [
+    'Bagaimana Sistematika usulan inovasi?',
+    `Kerangka atau struktur yang sistematis dan terorganisir untuk mengembangkan dan mengimplementasikan inovasi, mulai dari identifikasi masalah, pencarian solusi, pengembangan ide, hingga implementasi dan evaluasi. Terdiri dari:
+1. Lembar biodata pengusul, pernyataan kesediaan melaksanakan inovasi dari Ketua dan anggota Tim Pengusul.
+2. Pengusul inovasi dapat dilakukan secara individu/ kelompok dari satuan unit kerja di RSJPD Harapan Kita.
+3. Judul inovasi singkat, spesifik, dan jelas menggambarkan inovasi yang diusulkan, maksimal 15 kata.
+4. Abstrak inovasi berisi: latar belakang, hasil kajian/ penelitian yang mendasari inovasi yang diusulkan dan memberikan deskripsi yang akurat dan singkat tentang rencana inovasi yang diusulkan (maksimal 300 kata).
+5. Pendahuluan berisi: latar belakang, rumusan masalah, studi yang sudah dilakukan (apabila ada).
+6. Bentuk inovasi yang diusulkan.
+7. Target capaian dari pelaksanaan inovasi.
+8. Rencana pengembangan inovasi.`,
+  ],
+  [
+    'Ketika saya mengalami kendala dalam mengunggah dokumen, apakah dokumen yang telah saya unggah tersimpan?',
+    'Dokumen yang telah diunggah telah tersimpan pada pangkalan data dan inovator dapat melanjutkan proses pendaftaran dan pengunggahan dokumen yang lain.',
+  ],
+  [
+    'Bagaimana keamanan dokumen yang telah saya unggah?',
+    'Dokumen yang telah diunggah dijamin keamanannya dan hanya dapat diakses oleh inovator dan Tim Kerja PSL',
+  ],
+  [
+    'Jika saya mengalami kendala dalam menggunakan Sinoval, apakah ada pihak yang dapat saya hubungi?',
+    'Anda dapat menghubungi Tim Inovasi & Pengembangan Usaha atau Instalasi SIRS',
+  ],
+]
+
+// Kontak resmi RSJPD Harapan Kita (sumber: pjnhk.go.id)
+export const CONTACTS = [
+  ['Contact Center', '1500 034', 'tel:1500034'],
+  ['WhatsApp', '0811 911 5045', 'https://wa.me/628119115045'],
+  ['Gawat darurat (SPGDT)', '(021) 568 2424', 'tel:+62215682424'],
+  ['Email', 'info@pjnhk.go.id', 'mailto:info@pjnhk.go.id'],
+]
+export const ADDRESS = 'Jl. Letjen S. Parman Kav. 87, Slipi, Jakarta Barat 11420'

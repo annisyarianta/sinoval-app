@@ -2,11 +2,12 @@ import { useState } from 'react'
 import { byYear, STAGES, CURRENT_YEAR } from '../data'
 import { Av, Card, Head, Track } from '../components/ui'
 import { Empty } from '../components/dash'
+import { isMine, teamLine } from '../store'
 import { Chips, StagePill } from '../components/kit'
 
-export function Progress({ year }) {
+export function Progress({ year, me }) {
   const [f, setF] = useState('all')
-  const all = byYear(year)
+  const all = byYear(year).filter((p) => !me || isMine(p, me))
   const rows = all.filter((p) => f === 'all' || String(p.s) === f)
   return (
     <div>
@@ -38,6 +39,7 @@ export function Progress({ year }) {
                   <p className="mt text-xs mt-1">
                     {p.u} · daftar {p.d}
                   </p>
+                  {p.owner && <p className="mt text-xs mt-0.5">{teamLine(p)}</p>}
                 </div>
                 <StagePill p={p} />
               </div>
